@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To'y taklifnomasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e6;--card:#fffdf8;--ink:#3b2f2a;--accent:#9c7a3c;--soft:#e8dcc3}
+body[data-theme=anor]{--bg:#f8ecec;--card:#fffafa;--ink:#40222a;--accent:#8e2f45;--soft:#ecd0d4}
+body[data-theme=zumrad]{--bg:#e9f0ea;--card:#fbfdfa;--ink:#1f3329;--accent:#2f6b4f;--soft:#cfdfd2}
+body[data-theme=tun]{--bg:#121a2e;--card:#1b2540;--ink:#eef0f7;--accent:#d8b66a;--soft:#33405f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+[hidden]{display:none!important}
+main{max-width:520px;margin:0 auto;padding:16px 16px 90px}
+section{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:30px 20px;margin-bottom:16px;text-align:center;position:relative}
+.hero{border-radius:260px 260px 18px 18px;padding-top:64px;outline:1px solid var(--accent);outline-offset:-9px}
+.photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin:14px auto;display:block}
+.small{font-size:13px;letter-spacing:1px;opacity:.75}
+.names{font-family:'Great Vibes','Segoe Script',cursive;font-size:clamp(40px,12vw,56px);color:var(--accent);line-height:1.2;overflow-wrap:anywhere}
+.amp{font-size:28px;color:var(--accent)}
+h2{font-weight:400;color:var(--accent);margin-bottom:14px;font-size:24px}
+.date{font-size:20px;margin-top:12px}
+.line{width:70px;height:1px;background:var(--accent);margin:18px auto}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{background:var(--bg);border-radius:12px;padding:10px 2px}
+.count b{display:block;font-size:28px;color:var(--accent);font-variant-numeric:tabular-nums}
+.program{list-style:none;text-align:left;max-width:320px;margin:0 auto}
+.program li{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed var(--soft)}
+.program b{color:var(--accent);min-width:52px}
+button,.btn{font:inherit;font-size:15px;background:var(--accent);color:var(--card);border:1px solid var(--accent);border-radius:30px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 3px}
+.ghost{background:transparent;color:var(--accent)}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+label{display:block;text-align:left;font-size:13px}
+#cover{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s,transform .8s}
+#cover.open{opacity:0;transform:scale(1.15);pointer-events:none}
+.seal{width:110px;height:110px;border-radius:50%;background:var(--accent);color:var(--card);font-size:30px;margin:24px auto;display:flex;align-items:center;justify-content:center;animation:pulse 1.8s infinite;border:4px double var(--card)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0;background:var(--accent);opacity:.35;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(500deg)}}
+.fab{position:fixed;bottom:16px;z-index:10;box-shadow:0 4px 14px #0004}
+#music{left:12px}#editBtn{right:12px}#botBtn{left:50%;transform:translateX(-50%)}
+#botPanel{position:fixed;inset:0;z-index:30;background:var(--card);overflow:auto;padding:20px;text-align:center}
+#botPanel>div{max-width:520px;margin:0 auto}
+#editor{position:fixed;inset:0;z-index:30;background:var(--card);overflow:auto;padding:20px}
+#editor form{max-width:520px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.seal{animation:none}#cover{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div>
+    <p class="small" id="guestCover">Aziz mehmonimiz</p>
+    <p class="names" id="coverNames"></p>
+    <button class="seal" id="openBtn" aria-label="Taklifnomani ochish">Ochish</button>
+    <p class="small">Taklifnomani ochish uchun bosing</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <p class="small">NIKOH TO'YIGA TAKLIFNOMA</p>
+    <img class="photo" id="photo" alt="Kelin va kuyov" hidden>
+    <h1 class="names" id="groom"></h1>
+    <p class="amp">&amp;</p>
+    <p class="names" id="bride"></p>
+    <div class="line"></div>
+    <p class="date" id="dateText"></p>
+  </section>
+
+  <section>
+    <h2 id="hello">Assalomu alaykum!</h2>
+    <p id="message"></p>
+    <p class="small" style="margin-top:16px">Hurmat bilan:</p>
+    <p id="hosts"></p>
+  </section>
+
+  <section>
+    <h2 id="countTitle">To'ygacha qoldi</h2>
+    <div class="count" aria-live="off">
+      <div><b id="d">0</b>kun</div><div><b id="h">0</b>soat</div>
+      <div><b id="m">0</b>daqiqa</div><div><b id="s">0</b>soniya</div>
+    </div>
+    <button class="ghost" id="calBtn" style="margin-top:14px">Taqvimga qo'shish</button>
+  </section>
+
+  <section><h2>To'y dasturi</h2><ul class="program" id="program"></ul></section>
+
+  <section>
+    <h2>Manzil</h2>
+    <p><strong id="venue"></strong></p>
+    <p id="address"></p>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">Xaritada ko'rish</a>
+  </section>
+
+  <section>
+    <h2>Kelasizmi?</h2>
+    <label>Ismingiz<input id="rName" placeholder="Ism va familiya"></label>
+    <label>Necha kishi kelasiz?<select id="rCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>Tilaklaringiz<textarea id="rWish" rows="3"></textarea></label>
+    <button id="yes">Albatta kelaman</button>
+    <button class="ghost" id="no">Kela olmayman</button>
+    <p class="small" id="rStatus" role="status"></p>
+  </section>
+</main>
+
+<button class="fab ghost" id="music" style="background:var(--card)">♪ Musiqa</button>
+<button class="fab" id="editBtn">✎ Tahrirlash</button>
+
+<button class="fab" id="botBtn">🤖 Bot</button>
+<div id="botPanel" hidden><div>
+  <h2>Telegram bot</h2>
+  <p class="small">Bot shu sahifa ochiq turganda ishlaydi. Token faqat shu qurilmada saqlanadi.</p>
+  <label>Bot tokeni (@BotFather)<input id="token" type="password" autocomplete="off"></label>
+  <label>Admin Telegram ID<input id="admin" inputmode="numeric"></label>
+  <button id="botStart">▶ Botni ishga tushirish</button>
+  <button class="ghost" id="botStop">■ To'xtatish</button>
+  <button class="ghost" id="botClose">Yopish</button>
+  <p id="botStatus" role="status">Bot to'xtagan.</p>
+</div></div>
+
+<div id="editor" hidden>
+  <form id="form">
+    <h2>Taklifnomani sozlash</h2>
+    <label>Kuyov ismi<input name="groom" required></label>
+    <label>Kelin ismi<input name="bride" required></label>
+    <label>To'y sanasi va vaqti<input name="date" type="datetime-local" required></label>
+    <label>Taklif matni<textarea name="message" rows="5"></textarea></label>
+    <label>Taklif qiluvchilar<input name="hosts"></label>
+    <label>To'yxona nomi<input name="venue"></label>
+    <label>Manzil<input name="address"></label>
+    <label>Xarita havolasi (ixtiyoriy)<input name="map" type="url" placeholder="https://..."></label>
+    <label>Dastur (har qatorda: vaqt va tadbir)<textarea name="program" rows="5"></textarea></label>
+    <label>Javoblar keladigan Telegram username<input name="telegram" placeholder="@username"></label>
+    <label>Telegram bot username (bo'lsa, javoblar botga boradi)<input name="bot" placeholder="@toyim_bot"></label>
+    <label>Aloqa telefoni<input name="phone" type="tel"></label>
+    <label>Rang uslubi<select name="theme"><option value="oltin">Oltin</option><option value="anor">Anor</option><option value="zumrad">Zumrad</option><option value="tun">Tungi ko'k</option></select></label>
+    <label>Kelin-kuyov rasmi (ixtiyoriy)<input id="file" type="file" accept="image/*"></label>
+    <button type="button" class="ghost" id="delPhoto">Rasmni olib tashlash</button>
+    <div class="line"></div>
+    <button type="submit">Saqlash va ko'rish</button>
+    <button type="button" id="export">Mehmonlar uchun faylni yuklab olish</button>
+    <button type="button" class="ghost" id="close">Yopish</button>
+  </form>
+</div>
+
+<script id="data" type="application/json">null</script>
+<script>
+const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const BOT_USERNAME = ''; // bot.py ishga tushganda o'zi to'ldiradi
+const DEF = {
+  groom:'Jasur', bride:'Madina', date:'2027-04-18T18:00',
+  message:"Hayotimizdagi eng quvonchli kunda siz azizlarni yonimizda ko'rishdan baxtiyormiz. Farzandlarimizning nikoh to'yi munosabati bilan yoziladigan dasturxonimizga lutfan taklif etamiz.",
+  hosts:"Karimovlar va Aliyevlar oilasi", venue:"\"Navro'z\" to'yxonasi",
+  address:"Farg'ona viloyati, Uchko'prik tumani", map:'',
+  program:"17:00 Mehmonlarni kutib olish\n18:00 Kelin-kuyovning kirib kelishi\n18:30 Bazm boshlanishi\n21:30 To'y tortini kesish",
+  telegram:'', phone:'', bot:'', theme:'oltin', photo:''
+};
+const exported = JSON.parse($('data').textContent);
+let saved = null;
+if (!exported) { try { saved = JSON.parse(localStorage.getItem('taklifnoma')); } catch(e){} }
+let data = Object.assign({}, DEF, exported || saved || {});
+
+const params = new URLSearchParams(location.search);
+const guest = (params.get('mehmon') || '').slice(0,60);
+
+const MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const DAYS = ['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];
+const when = () => new Date(data.date);
+
+function render(){
+  document.body.dataset.theme = data.theme;
+  ['groom','bride','message','hosts','venue','address'].forEach(k => $(k).textContent = data[k]);
+  $('coverNames').textContent = data.groom + ' & ' + data.bride;
+  document.title = data.groom + ' va ' + data.bride + " — to'y taklifnomasi";
+  const t = when();
+  $('dateText').textContent = `${t.getDate()}-${MONTHS[t.getMonth()]} ${t.getFullYear()}-yil, ${DAYS[t.getDay()]}, soat ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+  $('program').replaceChildren(...data.program.split('\n').filter(x=>x.trim()).map(row=>{
+    const [time,...rest] = row.trim().split(/\s+/);
+    const li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span');
+    b.textContent = time; sp.textContent = rest.join(' '); li.append(b,sp); return li;
+  }));
+  $('mapBtn').href = /^https?:\/\//i.test(data.map) ? data.map :
+    'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(data.venue + ', ' + data.address);
+  $('photo').hidden = !data.photo;
+  if (data.photo) $('photo').src = data.photo;
+  if (guest){ $('guestCover').textContent = 'Hurmatli ' + guest; $('hello').textContent = 'Hurmatli ' + guest + '!'; $('rName').value = guest; }
+  tick();
+}
+
+function tick(){
+  let left = Math.floor((when() - Date.now())/1000);
+  $('countTitle').textContent = left > 0 ? "To'ygacha qoldi" : "To'y kuni keldi!";
+  left = Math.max(0,left);
+  $('d').textContent = Math.floor(left/86400);
+  $('h').textContent = Math.floor(left/3600)%24;
+  $('m').textContent = Math.floor(left/60)%60;
+  $('s').textContent = left%60;
+}
+setInterval(tick,1000);
+
+$('openBtn').onclick = () => {
+  $('cover').classList.add('open');
+  setTimeout(()=>$('cover').hidden = true, 850);
+  for (let i=0;i<30;i++) setTimeout(petal, i*150);
+};
+function petal(){
+  const p = document.createElement('i'); p.className='petal';
+  p.style.left = Math.random()*95+'vw'; p.style.animationDuration = 4+Math.random()*4+'s';
+  document.body.append(p); setTimeout(()=>p.remove(),8200);
+}
+
+/* Soft original melody, generated in the browser */
+let audio, timer, step = 0;
+const NOTES = [392,494,587,494,440,523,659,523,349,440,523,440,392,494,587,784];
+$('music').onclick = () => {
+  if (timer){ clearInterval(timer); timer=null; $('music').textContent='♪ Musiqa'; return; }
+  audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+  timer = setInterval(()=>{
+    const o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
+    o.frequency.value = NOTES[step++ % NOTES.length];
+    g.gain.setValueAtTime(.001,n); g.gain.exponentialRampToValueAtTime(.12,n+.05); g.gain.exponentialRampToValueAtTime(.001,n+1.2);
+    o.connect(g).connect(audio.destination); o.start(n); o.stop(n+1.25);
+  },450);
+  $('music').textContent='❚❚ To\'xtatish';
+};
+
+function save(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type}));
+  a.download = name; document.body.append(a); a.click(); a.remove();
+}
+
+$('calBtn').onclick = () => {
+  const f = d => d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const esc = s => s.replace(/[\\;,]/g,'\\$&');
+  save('toy.ics', ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taklifnoma//UZ','BEGIN:VEVENT','UID:'+when().getTime()+'@taklifnoma','DTSTAMP:'+f(new Date()),
+    'DTSTART:'+f(when()),'DTEND:'+f(new Date(when().getTime()+4*36e5)),
+    'SUMMARY:'+esc(data.groom+' va '+data.bride+" to'yi"),'LOCATION:'+esc(data.venue+', '+data.address),
+    'END:VEVENT','END:VCALENDAR'].join('\r\n'), 'text/calendar');
+};
+
+function answer(coming){
+  const bot = (data.bot || BOT_USERNAME).replace(/^@|^https?:\/\/t\.me\//,'').trim();
+  if (bot){
+    window.open(`https://t.me/${encodeURIComponent(bot)}?start=${coming?'yes':'no'}`,'_blank','noopener');
+    $('rStatus').textContent = 'Telegram botda "Start" tugmasini bosib, javobni yakunlang.';
+    return;
+  }
+  const name = $('rName').value.trim();
+  if (!name){ $('rStatus').textContent = 'Iltimos, avval ismingizni yozing.'; $('rName').focus(); return; }
+  const wish = $('rWish').value.trim();
+  const text = `${data.groom} va ${data.bride} to'yi\nIsm: ${name}\nJavob: ${coming ? 'Kelaman, ' + $('rCount').value + ' kishi' : 'Kela olmayman'}${wish ? '\nTilak: '+wish : ''}`;
+  const user = data.telegram.replace(/^@|^https?:\/\/t\.me\//,'').trim();
+  const url = user ? `https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(text)}`
+                   : `https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank','noopener');
+  $('rStatus').textContent = "Telegram ochildi. Javob yetib borishi uchun \"Yuborish\" tugmasini bosing.";
+}
+$('yes').onclick = () => answer(true);
+$('no').onclick = () => answer(false);
+
+/* Editor: only for the owner, hidden in the guest file */
+const form = $('form');
+let photoDraft = '';
+if (exported){ $('editBtn').remove(); $('editor').remove(); }
+else {
+  $('editBtn').onclick = () => {
+    for (const el of form.elements) if (el.name) el.value = data[el.name];
+    photoDraft = data.photo; $('file').value=''; $('editor').hidden = false;
+  };
+  $('close').onclick = () => $('editor').hidden = true;
+  $('delPhoto').onclick = () => { photoDraft=''; $('file').value=''; };
+  $('file').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'), side = Math.min(img.width,img.height);
+      c.width = c.height = 500;
+      c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,500,500);
+      photoDraft = c.toDataURL('image/jpeg',.85); URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  };
+  const apply = () => {
+    if (!form.reportValidity()) return false;
+    for (const el of form.elements) if (el.name) data[el.name] = el.value;
+    data.photo = photoDraft;
+    try { localStorage.setItem('taklifnoma', JSON.stringify(data)); } catch(e){}
+    render(); return true;
+  };
+  form.onsubmit = e => { e.preventDefault(); if (apply()) $('editor').hidden = true; };
+  $('export').onclick = () => {
+    if (!apply()) return;
+    const json = JSON.stringify(data).replace(/</g,'\\u003c');
+    const html = SOURCE.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/, (_,a,b)=>a+json+b);
+    save('index.html', html, 'text/html');
+  };
+}
+/* ===== Telegram bot (faqat egasining faylida ishlaydi) ===== */
+const B = {yes:'✅ Kelaman', no:'❌ Kela olmayman', left:"⏳ Qancha qoldi", prog:"📋 To'y dasturi",
+  place:'📍 Manzil', wish:'💌 Tilak yozish', mine:'👤 Mening javobim', share:'📤 Ulashish', call:'📞 Aloqa',
+  panel:'⚙️ Boshqaruv', stat:'📊 Statistika', list:"👥 Ro'yxat", wishes:'💐 Tilaklar', remind:'🔔 Eslatma yuborish', back:'↩️ Orqaga'};
+const CMD = {kelaman:B.yes, kelmayman:B.no, sana:B.left, dastur:B.prog, manzil:B.place, tilak:B.wish, javobim:B.mine, ulashish:B.share, aloqa:B.call};
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+const store = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+let guests = load('toyGuests',{}), states = {}, token = '', adminId = '', botName = '', running = null;
+
+async function api(method, body={}, signal){
+  const p = new URLSearchParams();
+  for (const [k,v] of Object.entries(body)) p.append(k, typeof v === 'object' ? JSON.stringify(v) : v);
+  const r = await (await fetch(`https://api.telegram.org/bot${token}/${method}`, {method:'POST', body:p, signal})).json();
+  if (!r.ok){ const e = new Error(r.description); e.code = r.error_code; throw e; }
+  return r.result;
+}
+const keys = rows => ({keyboard: rows.map(r => r.map(text => ({text}))), resize_keyboard:true});
+function menu(id){
+  const rows = [[B.yes,B.no],[B.left,B.prog],[B.place,B.wish],[B.mine,B.share],[B.call]];
+  if (String(id) === adminId) rows.push([B.panel]);
+  return keys(rows);
+}
+const send = (id, text, markup) => api('sendMessage', {chat_id:id, text:text.slice(0,4000), reply_markup: markup || menu(id)});
+const tell = text => send(adminId, text).catch(()=>{});
+function leftText(){
+  const s = Math.floor((when() - Date.now())/1000);
+  return s <= 0 ? "🎉 To'y kuni keldi!" : `⏳ To'ygacha ${Math.floor(s/86400)} kun, ${Math.floor(s/3600)%24} soat, ${Math.floor(s/60)%60} daqiqa qoldi.`;
+}
+
+async function handle(m){
+  if (!m || m.chat.type !== 'private' || !m.text) return;
+  const id = m.chat.id, isAdmin = String(id) === adminId;
+  const full = [m.from.first_name, m.from.last_name].filter(Boolean).join(' ');
+  const g = guests[id] = guests[id] || {name:full, status:'', people:0, wish:''};
+  let t = m.text.trim(), arg = '';
+  if (t.startsWith('/')){
+    const [c,a] = t.slice(1).split(/\s+/); arg = a || '';
+    const key = c.split('@')[0];
+    if (key === 'start') t = '/start'; else if (Object.hasOwn(CMD,key)) t = CMD[key];
+  }
+  const isButton = t === '/start' || Object.values(B).includes(t);
+  const state = isButton ? null : states[id];
+  if (isButton) delete states[id];
+  const askName = () => { states[id] = {step:'name'}; return send(id,'Ism va familiyangizni yozing:', keys([[B.back]])); };
+  const refuse = async () => { g.status='yoq'; g.people=0; await send(id,'Afsus! Javobingiz qabul qilindi.'); await tell(`❌ ${g.name} kela olmaydi.`); };
+
+  if (state){
+    if (state.step === 'name'){ states[id] = {step:'count', name:t.slice(0,80)}; await send(id,'Necha kishi kelasiz?', keys([['1','2','3'],['4','5','6'],[B.back]])); }
+    else if (state.step === 'count'){
+      if (!/^([1-9]|10)$/.test(t)) await send(id,'1 dan 10 gacha son yozing.', keys([['1','2','3'],['4','5','6'],[B.back]]));
+      else { Object.assign(g,{name:state.name, status:'ha', people:+t}); delete states[id];
+        await send(id,`Rahmat! ${t} kishi deb yozib qo'ydik 🎉\n${leftText()}`); await tell(`✅ ${g.name} keladi: ${t} kishi.`); }
+    } else { g.wish = t.slice(0,500); delete states[id]; await send(id,'Tilagingiz uchun rahmat! 💐'); await tell(`💌 ${g.name}: ${g.wish}`); }
+  }
+  else if (t === '/start'){
+    await send(id, `Assalomu alaykum, ${m.from.first_name}!\n\n💍 ${data.groom} va ${data.bride} nikoh to'yiga taklif etamiz.\n🗓 ${$('dateText').textContent}\n🏛 ${data.venue}`);
+    if (arg === 'yes') await askName(); else if (arg === 'no') await refuse();
+  }
+  else if (t === B.yes) await askName();
+  else if (t === B.no) await refuse();
+  else if (t === B.left) await send(id, leftText());
+  else if (t === B.prog) await send(id, "📋 To'y dasturi\n\n" + data.program);
+  else if (t === B.place) await send(id, `🏛 ${data.venue}\n📍 ${data.address}`, {inline_keyboard:[[{text:'🗺 Xaritada ochish', url:$('mapBtn').href}]]});
+  else if (t === B.wish){ states[id] = {step:'wish'}; await send(id,'Tilagingizni yozing:', keys([[B.back]])); }
+  else if (t === B.mine) await send(id, !g.status ? 'Siz hali javob bermagansiz.' : `👤 ${g.name}\n${g.status==='ha' ? '✅ Kelasiz: '+g.people+' kishi' : '❌ Kela olmaysiz'}${g.wish ? '\n💌 '+g.wish : ''}`);
+  else if (t === B.share) await send(id, 'Taklifnomani yaqinlaringizga yuboring:', {inline_keyboard:[[{text:'📤 Yuborish',
+      url:`https://t.me/share/url?url=${encodeURIComponent('https://t.me/'+botName)}&text=${encodeURIComponent(data.groom+' va '+data.bride+" to'yiga taklifnoma")}`}]]});
+  else if (t === B.call) await send(id, data.phone ? '📞 ' + data.phone : "Aloqa raqami hali kiritilmagan.");
+  else if (isAdmin && t === B.panel) await send(id,'⚙️ Boshqaruv', keys([[B.stat,B.list],[B.wishes,B.remind],[B.back]]));
+  else if (isAdmin && [B.stat,B.list,B.wishes,B.remind].includes(t)){
+    const all = Object.entries(guests), yes = all.filter(([,x])=>x.status==='ha');
+    let out;
+    if (t === B.stat) out = `📊 Botga kirgan: ${all.length}\n✅ Keladi: ${yes.length} ta javob, ${yes.reduce((n,[,x])=>n+x.people,0)} kishi\n❌ Kelmaydi: ${all.filter(([,x])=>x.status==='yoq').length}`;
+    else if (t === B.list) out = yes.map(([,x],i)=>`${i+1}. ${x.name} - ${x.people} kishi`).join('\n') || "Hali hech kim yo'q.";
+    else if (t === B.wishes) out = all.filter(([,x])=>x.wish).map(([,x])=>`${x.name}: ${x.wish}`).join('\n\n') || "Hali tilak yo'q.";
+    else {
+      let n = 0;
+      for (const [gid] of yes){ try { await send(gid, `🔔 Eslatma: ${data.groom} va ${data.bride} to'yi.\n🗓 ${$('dateText').textContent}\n🏛 ${data.venue}`); n++; } catch(e){} }
+      out = `Eslatma yuborildi: ${n} ta.`;
+    }
+    await send(id, out);
+  }
+  else await send(id,'Pastdagi tugmalardan birini tanlang 👇');
+}
+
+const status = text => $('botStatus').textContent = text;
+function stopBot(text="Bot to'xtagan."){ if (running){ running.abort(); running = null; } status(text); }
+async function startBot(){
+  stopBot('Ulanmoqda...');
+  token = $('token').value.trim(); adminId = $('admin').value.trim();
+  if (!/^\d+:[\w-]{30,}$/.test(token) || !/^\d+$/.test(adminId)){ status("Token yoki ID noto'g'ri yozilgan."); return; }
+  const me_ = running = new AbortController(), sig = me_.signal;
+  try {
+    botName = (await api('getMe',{},sig)).username;
+    await api('deleteWebhook',{},sig);
+    await api('setMyCommands',{commands:[{command:'start',description:'Bosh menyu'}, ...Object.entries(CMD).map(([command,d])=>({command, description:d}))]},sig);
+  } catch(e){ if (!sig.aborted) stopBot('Ulanmadi: ' + e.message); return; }
+  store('toyBot',{token, adminId});
+  data.bot = botName; store('taklifnoma', data);
+  status(`✅ @${botName} ishlayapti. Sahifani yopmang.`);
+  let offset = load('toyOffset',{})[botName] || 0;
+  while (!sig.aborted){
+    try {
+      for (const u of await api('getUpdates',{offset, timeout:25, allowed_updates:['message']}, sig)){
+        offset = u.update_id + 1;
+        try { await handle(u.message); } catch(e){ console.warn(e.message); }
+        store('toyGuests',guests); store('toyOffset',{[botName]:offset});
+      }
+    } catch(e){
+      if (sig.aborted) break;
+      if (e.code === 401 || e.code === 409){ stopBot(e.code===401 ? 'Token bekor qilingan.' : "Bot boshqa joyda ham ishlayapti. Uni to'xtating."); break; }
+      await new Promise(r=>setTimeout(r,3000));
+    }
+  }
+}
+if (exported){ $('botBtn').remove(); $('botPanel').remove(); }
+else {
+  const c = load('toyBot',{});
+  $('token').value = c.token || ''; $('admin').value = c.adminId || '';
+  $('botBtn').onclick = () => $('botPanel').hidden = false;
+  $('botClose').onclick = () => $('botPanel').hidden = true;
+  $('botStart').onclick = startBot;
+  $('botStop').onclick = () => stopBot();
+}
+render();
+</script>
+</body>
+</html>
